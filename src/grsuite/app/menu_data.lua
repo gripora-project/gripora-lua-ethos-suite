@@ -351,6 +351,7 @@ local MENUS = {
       {title = "@i18n(app.modules.settings.dashboard_theme)@", icon = lcd.loadMask("app/gfx/settings_dashboard_theme.png"), script = "app/pages/settings_dashboard_theme.lua", offline = true},
 
       {title = "@i18n(app.modules.settings.dashboard_settings)@", icon = lcd.loadMask("app/gfx/settings_dashboard_settings.png"), script = "app/pages/settings_dashboard_settings.lua", offline = true},
+      {title = "@i18n(app.modules.settings.dashboard_toolbar)@", icon = lcd.loadMask("app/gfx/settings_dashboard.png"), script = "app/pages/settings_dashboard_toolbar.lua", offline = true},
 
     },
 
