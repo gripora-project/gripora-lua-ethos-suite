@@ -62,6 +62,6 @@ edits (for example *ABS #1*), and the page reloads when the profile changes.
 
 [Page implementation](../../../src/grsuite/app/pages/drive_aids_abs.lua), codec `lib/msp_drive_aids_config.lua` (MSP2_GRIPORA_DRIVE_AIDS_CONFIG /
 MSP2_GRIPORA_SET_DRIVE_AIDS_CONFIG, 0x5F3F / 0x5F40). Menu conditions come from
-`app/tool.lua`.
+`app/menu_data.lua`.
 
 *Documented against GRSuite Ethos 2.3.1.*

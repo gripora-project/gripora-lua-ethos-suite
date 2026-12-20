@@ -152,6 +152,6 @@ The rules are ports of the Configurator's: `lib/setup_wizard_surfaces.lua`
 (`busOutput.js`) and `lib/setup_wizard_mix.lua` (`carMixer.js`). The ESC step's
 behaviour and the gyro step's notes use `lib/msp_drive_config.lua` and
 `lib/msp_drive_status.lua` (MSP2_GRIPORA_DRIVE_CONFIG / DRIVE_STATUS). Menu
-conditions come from `app/tool.lua`.
+conditions come from `app/menu_data.lua`.
 
 *Documented against GRSuite Ethos 2.3.1.*

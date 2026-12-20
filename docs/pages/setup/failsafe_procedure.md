@@ -37,6 +37,6 @@ See [Ch. Fallback](failsafe.md) for Stage 1.
 
 ## Source
 
-[Page implementation](../../../src/grsuite/app/pages/failsafe_procedure.lua). Menu conditions come from `app/tool.lua`.
+[Page implementation](../../../src/grsuite/app/pages/failsafe_procedure.lua). Menu conditions come from `app/menu_data.lua`.
 
 *Reviewed against GRSuite Ethos 2.3.1 page and shared-runtime source; not radio-tested.*

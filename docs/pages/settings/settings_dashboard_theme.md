@@ -83,6 +83,6 @@ in once a run has been recorded.
 
 ## Source
 
-[Page implementation](../../../src/grsuite/app/pages/settings_dashboard_theme.lua). Menu conditions come from `app/tool.lua`.
+[Page implementation](../../../src/grsuite/app/pages/settings_dashboard_theme.lua). Menu conditions come from `app/menu_data.lua`.
 
 *Scaffolded against GRSuite Ethos 2.3.1; content awaiting review.*

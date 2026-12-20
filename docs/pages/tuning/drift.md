@@ -53,6 +53,6 @@ A line under the fields reminds you that the DRIFT switch (Modes page) turns dri
 
 [Page implementation](../../../src/grsuite/app/pages/drift.lua), codec `lib/msp_drift_config.lua` (MSP2_GRIPORA_DRIFT_CONFIG /
 MSP2_GRIPORA_SET_DRIFT_CONFIG, 0x5F42 / 0x5F43). Menu conditions come from
-`app/tool.lua`.
+`app/menu_data.lua`.
 
 *Documented against GRSuite Ethos 2.3.1.*

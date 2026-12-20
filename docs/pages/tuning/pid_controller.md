@@ -35,6 +35,6 @@ The values belong to the current PID profile: the page title shows the profile i
 
 ## Source
 
-[Page implementation](../../../src/grsuite/app/pages/pid_controller.lua). Menu conditions come from `app/tool.lua`.
+[Page implementation](../../../src/grsuite/app/pages/pid_controller.lua). Menu conditions come from `app/menu_data.lua`.
 
 *Documented against GRSuite Ethos 2.3.1.*

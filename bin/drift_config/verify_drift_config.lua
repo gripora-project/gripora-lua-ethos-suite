@@ -178,14 +178,14 @@ if page then
   check("title is app.modules.drift.name", page:find('PAGE_TITLE = "@i18n(app.modules.drift.name)@"', 1, true) ~= nil)
 end
 
-local tool = readFile(SUITE .. "/app/tool.lua")
-local row = tool and tool:match('[^\n]*app/pages/drift%.lua[^\n]*')
+local menuData = readFile(SUITE .. "/app/menu_data.lua")
+local row = menuData and menuData:match('[^\n]*app/pages/drift%.lua[^\n]*')
 check("menu row present", row ~= nil)
 if row then
   local icon = row:match('lcd%.loadMask%("([^"]+)"%)')
   check("menu row icon exists", icon ~= nil and readFile(SUITE .. "/" .. icon) ~= nil, icon)
-  local tuningAt = tool:find("tuning_menu = {", 1, true)
-  check("is in the Tuning menu", tuningAt ~= nil and tool:find(row, 1, true) > tuningAt)
+  local tuningAt = menuData:find("tuning_menu = {", 1, true)
+  check("is in the Tuning menu", tuningAt ~= nil and menuData:find(row, 1, true) > tuningAt)
   check("is in the Steering group", row:find("app.menu_section_steering", 1, true) ~= nil)
 end
 
