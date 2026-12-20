@@ -32,6 +32,6 @@ The roll and pitch inputs are not written. The stored input limits and the other
 
 ## Source
 
-[Page implementation](../../../src/grsuite/app/pages/mixer_config.lua). Menu conditions come from `app/tool.lua`.
+[Page implementation](../../../src/grsuite/app/pages/mixer_config.lua). Menu conditions come from `app/menu_data.lua`.
 
 *Reviewed against GRSuite Ethos 2.3.1 page and shared-runtime source; not radio-tested.*

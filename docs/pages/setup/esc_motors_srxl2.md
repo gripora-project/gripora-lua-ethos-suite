@@ -40,6 +40,6 @@ Requires a running background task and a flight controller connection. Lit only 
 
 [Page implementation](../../../src/grsuite/app/pages/esc_motors_srxl2.lua), codec
 `lib/msp_srxl2_esc_config.lua` (MSP2_GRIPORA_SRXL2_ESC_CONFIG / MSP2_GRIPORA_SET_SRXL2_ESC_CONFIG,
-gripora-firmware PR #257), PR #279. Menu conditions come from `app/tool.lua`.
+gripora-firmware PR #257), PR #279. Menu conditions come from `app/menu_data.lua`.
 
 *Documented against GRSuite Ethos 2.3.1.*

@@ -88,7 +88,7 @@ Servos tab.
 
 ## Source
 
-[Page implementation](../../../src/grsuite/app/pages/servos.lua). Menu conditions come from `app/tool.lua`.
+[Page implementation](../../../src/grsuite/app/pages/servos.lua). Menu conditions come from `app/menu_data.lua`.
 
 *Reviewed against GRSuite Ethos 2.3.1 page and shared-runtime source and the
 gripora-firmware MSP API 22.16 servo messages; not radio-tested.*

@@ -237,9 +237,9 @@ checkPage("drive_aids_abs.lua", "abs_name", ORDER)
 checkPage("drive_aids_tc.lua", "tc_name", {"tc_mode", "tc_ramp_time"})
 checkPage("drive_aids_lc.lua", "lc_name", {"lc_mode", "lc_throttle", "lc_ramp_time"})
 
-local tool = readFile(SUITE .. "/app/tool.lua")
+local menuData = readFile(SUITE .. "/app/menu_data.lua")
 local function menuRow(pattern)
-  return tool and tool:match("[^\n]*" .. pattern .. "[^\n]*")
+  return menuData and menuData:match("[^\n]*" .. pattern .. "[^\n]*")
 end
 for _, file in ipairs({"drive_aids_abs.lua", "drive_aids_tc.lua", "drive_aids_lc.lua"}) do
   local row = menuRow("app/pages/" .. file:gsub("%.", "%%."))
@@ -247,8 +247,8 @@ for _, file in ipairs({"drive_aids_abs.lua", "drive_aids_tc.lua", "drive_aids_lc
   if row then
     local icon = row:match('lcd%.loadMask%("([^"]+)"%)')
     check(file .. " menu row icon exists", icon ~= nil and readFile(SUITE .. "/" .. icon) ~= nil, icon)
-    local tuningAt = tool:find("tuning_menu = {", 1, true)
-    check(file .. " is in the Tuning menu", tuningAt ~= nil and tool:find(row, 1, true) > tuningAt)
+    local tuningAt = menuData:find("tuning_menu = {", 1, true)
+    check(file .. " is in the Tuning menu", tuningAt ~= nil and menuData:find(row, 1, true) > tuningAt)
     check(file .. " is in the Drive Aids group", row:find("app.menu_section_drive_aids", 1, true) ~= nil)
   end
 end
