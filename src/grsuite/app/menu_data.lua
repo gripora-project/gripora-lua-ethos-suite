@@ -13,9 +13,9 @@ if package.loaded["grsuite.app.menu_data"] then
   return package.loaded["grsuite.app.menu_data"]
 end
 
--- Filled in by app/tool.lua's ensureMenus()/updateDeveloperMode(): the
--- Developer tile's visibleWhen used to read tool.lua's own local directly,
--- which a separate module cannot see.
+-- Filled in by app/tool.lua's syncDeveloperMode(): the Developer tile's
+-- visibleWhen reads this table because a separate module cannot see
+-- tool.lua's own local.
 local menu_data = {developerModeEnabled = false}
 
 -- This tool's top-level tile list, and the submenu tree it opens into.

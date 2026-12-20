@@ -3,10 +3,6 @@
 -- generic (not PID-specific); any page that writes FC config over MSP can
 -- use this to follow up with a flash commit.
 
-if package.loaded["grsuite.lib.msp_eeprom"] then
-  return package.loaded["grsuite.lib.msp_eeprom"]
-end
-
 local WRITE_COMMAND = 250
 
 local msp_eeprom = {
@@ -29,5 +25,4 @@ function msp_eeprom.buildWriteMessage(onWritten, onError)
   }
 end
 
-package.loaded["grsuite.lib.msp_eeprom"] = msp_eeprom
 return msp_eeprom
