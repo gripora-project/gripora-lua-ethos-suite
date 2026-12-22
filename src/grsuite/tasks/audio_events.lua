@@ -226,29 +226,6 @@ local function playAdjFunctionToken(file)
   playFile("adjfunctions", file)
 end
 
--- The path a packaged sound would play from, in the same user -> locale ->
--- en/default order playFile() uses, but returning nil when none of them is
--- there. playFile() itself is left alone: it plays the en/default path for
--- any built-in file, and every one of those ships. This is only for the
--- telemetry sounds, which a pack may not carry yet.
-local function resolveSound(pkg, file)
-  local user = "SCRIPTS:/grsuite.user/audio/user/" .. pkg .. "/" .. file
-  if fileExists(user) then return user end
-  local locale = "SCRIPTS:/grsuite/audio/" .. audioVoice() .. "/" .. pkg .. "/" .. file
-  if fileExists(locale) then return locale end
-  local fallback = "SCRIPTS:/grsuite/audio/en/default/" .. pkg .. "/" .. file
-  if fileExists(fallback) then return fallback end
-  return nil
-end
-
-local function firstResolvedSound(candidates)
-  for i = 1, #candidates do
-    local path = resolveSound(candidates[i][1], candidates[i][2])
-    if path then return path end
-  end
-  return nil
-end
-
 -- How long a telemetry loss stays eligible for a recovery announcement. Past
 -- it the pending flag is dropped without a word: a model that answers again a
 -- quarter of an hour later is a new flight, and "telemetry recovered" belongs
@@ -280,7 +257,7 @@ end
 -- en/default order playFile() uses, but returning nil when none of them is
 -- there. playFile() itself is left alone: it plays the en/default path for
 -- any built-in file, and every one of those ships. This is only for the
--- main-power sounds above, which a pack may not carry yet.
+-- main-power and telemetry sounds above, which a pack may not carry yet.
 local function resolveSound(pkg, file)
   local user = "SCRIPTS:/grsuite.user/audio/user/" .. pkg .. "/" .. file
   if fileExists(user) then return user end
