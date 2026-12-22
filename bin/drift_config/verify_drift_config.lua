@@ -182,7 +182,7 @@ local menuData = readFile(SUITE .. "/app/menu_data.lua")
 local row = menuData and menuData:match('[^\n]*app/pages/drift%.lua[^\n]*')
 check("menu row present", row ~= nil)
 if row then
-  local icon = row:match('lcd%.loadMask%("([^"]+)"%)')
+  local icon = row:match('icon%s*=%s*"([^"]+)"')
   check("menu row icon exists", icon ~= nil and readFile(SUITE .. "/" .. icon) ~= nil, icon)
   local tuningAt = menuData:find("tuning_menu = {", 1, true)
   check("is in the Tuning menu", tuningAt ~= nil and menuData:find(row, 1, true) > tuningAt)

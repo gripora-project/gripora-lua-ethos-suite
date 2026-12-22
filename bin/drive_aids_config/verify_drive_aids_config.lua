@@ -245,7 +245,7 @@ for _, file in ipairs({"drive_aids_abs.lua", "drive_aids_tc.lua", "drive_aids_lc
   local row = menuRow("app/pages/" .. file:gsub("%.", "%%."))
   check("menu row present for " .. file, row ~= nil)
   if row then
-    local icon = row:match('lcd%.loadMask%("([^"]+)"%)')
+    local icon = row:match('icon%s*=%s*"([^"]+)"')
     check(file .. " menu row icon exists", icon ~= nil and readFile(SUITE .. "/" .. icon) ~= nil, icon)
     local tuningAt = menuData:find("tuning_menu = {", 1, true)
     check(file .. " is in the Tuning menu", tuningAt ~= nil and menuData:find(row, 1, true) > tuningAt)
