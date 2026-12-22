@@ -16,7 +16,7 @@ Throttle row, and by GPS speed on the Speed row. The curve shapes are edited on 
 
 *Configuration* → *Tuning* → *Gain Curves* (under the *Advanced* group)
 
-Requires a running background task and a flight controller connection.
+Requires a running background task and a flight controller connection. Hidden below the *Advanced* user level.
 
 The values belong to the current PID profile: the page title shows the profile it edits (for example *Gain Curves #1*), and the page reloads when the profile changes.
 

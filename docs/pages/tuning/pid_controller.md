@@ -15,7 +15,7 @@ Controller Settings panel.
 
 *Configuration* → *Tuning* → *PID Controller* (under the *Advanced* group)
 
-Requires a running background task and a flight controller connection.
+Requires a running background task and a flight controller connection. Hidden below the *Advanced* user level.
 
 The values belong to the current PID profile: the page title shows the profile it edits (for example *PID Controller #1*), and the page reloads when the profile changes.
 

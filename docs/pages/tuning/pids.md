@@ -15,7 +15,7 @@ page shows one row, *Steering*, with the P, I, D, F and B gains (MSP_PID_TUNING)
 
 *Configuration* → *Tuning* → *PIDs* (under the *Steering* group)
 
-Requires a running background task and a flight controller connection.
+Requires a running background task and a flight controller connection. Hidden below the *Intermediate* user level.
 
 The values belong to the current PID profile: the page title shows the profile it edits (for example *PIDs #1*), and the page reloads when the profile changes.
 

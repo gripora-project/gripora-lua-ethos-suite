@@ -1983,6 +1983,34 @@
           "needs_translation": true,
           "max_length": 13,
           "reverse_text": false
+        },
+        "user_level": {
+          "english": "User level",
+          "translation": "Nivel",
+          "needs_translation": false,
+          "max_length": 10,
+          "reverse_text": false
+        },
+        "user_level_advanced": {
+          "english": "Advanced",
+          "translation": "Avanzado",
+          "needs_translation": false,
+          "max_length": 8,
+          "reverse_text": false
+        },
+        "user_level_beginner": {
+          "english": "Beginner",
+          "translation": "Principiante",
+          "needs_translation": false,
+          "max_length": 8,
+          "reverse_text": false
+        },
+        "user_level_intermediate": {
+          "english": "Intermediate",
+          "translation": "Intermedio",
+          "needs_translation": false,
+          "max_length": 12,
+          "reverse_text": false
         }
       },
       "telemetry": {
@@ -10362,18 +10390,25 @@
       "max_length": 8,
       "reverse_text": false
     },
+    "connection_firmware": {
+      "english": "Firmware",
+      "translation": "Firmware",
+      "needs_translation": false,
+      "max_length": 8,
+      "reverse_text": false
+    },
+    "connection_handshake": {
+      "english": "Handshake",
+      "translation": "Handshake",
+      "needs_translation": false,
+      "max_length": 9,
+      "reverse_text": false
+    },
     "connection_title": {
       "english": "Connection",
       "translation": "Connection",
       "needs_translation": true,
       "max_length": 10,
-      "reverse_text": false
-    },
-    "connection_body_fmt": {
-      "english": "Link: %s\nHandshake: %s\nCar: %s\nFirmware: %s\nAPI: %s",
-      "translation": "Link: %s\nHandshake: %s\nCar: %s\nFirmware: %s\nAPI: %s",
-      "needs_translation": true,
-      "max_length": 51,
       "reverse_text": false
     },
     "connection_link_up": {
@@ -10395,6 +10430,13 @@
       "translation": "%d of %d steps",
       "needs_translation": true,
       "max_length": 14,
+      "reverse_text": false
+    },
+    "connection_link": {
+      "english": "Link",
+      "translation": "Enlace",
+      "needs_translation": false,
+      "max_length": 4,
       "reverse_text": false
     },
     "menu_section_tuning": {
