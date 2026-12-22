@@ -45,6 +45,7 @@ local function loadAudio()
   local events = {flight_mode = true}
   local settingsStore = {
     load = function() return {} end,
+    read = function(getter) return getter({}) end,
     audioEvents = function() return events end,
     audioTimer = function() return {} end,
   }
