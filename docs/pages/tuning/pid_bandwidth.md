@@ -15,7 +15,7 @@ are shown, as on gripora-configurator's PID Controller Bandwidth panel.
 
 *Configuration* → *Tuning* → *PID Bandwidth* (under the *Advanced* group)
 
-Requires a running background task and a flight controller connection.
+Requires a running background task and a flight controller connection. Hidden below the *Advanced* user level.
 
 The values belong to the current PID profile: the page title shows the profile it edits (for example *PID Bandwidth #1*), and the page reloads when the profile changes.
 

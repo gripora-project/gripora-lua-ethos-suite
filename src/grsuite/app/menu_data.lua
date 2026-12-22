@@ -56,6 +56,20 @@ local ROOT_ENTRIES = {
 
 -- menuId handling.
 
+-- `minLevel` is the lowest user level that shows the entry (ported from
+-- rotorflight-lua-ethos-suite#2898): 2 Intermediate, 3 Advanced, as indexes
+-- into lib/settings_store.lua's USER_LEVELS. An entry without it shows on every
+-- level, Beginner included. A submenu whose entries all need a higher level
+-- carries that level itself, so no level opens an empty screen.
+-- app/menu_container.lua reads it.
+--
+-- Beginner is what a pilot needs to set up and drive a car: the setup wizard,
+-- the board/radio/mixer/servo/power/ESC basics, Rates, Driving Feel, Drift and
+-- the drive aids. Intermediate adds the PIDs, the sensor, port and telemetry
+-- pages, the ESC's telemetry and RPM, and the less used settings. Advanced adds
+-- the controller internals (Tuning's Advanced group), mixer rules and curves,
+-- beepers, motor override, SRXL2 and the ESC programming tools.
+
 local MENUS = {
 
   -- Setup is one screen of tiles sorted under group labels, the same way
@@ -72,17 +86,17 @@ local MENUS = {
 
       {title = "@i18n(app.modules.configuration.name)@", icon = "app/gfx/configuration.png", script = "app/pages/configuration.lua", group = "@i18n(app.menu_section_board_radio)@"},
 
-      {title = "@i18n(app.modules.ports.name)@", icon = "app/gfx/ports.png", script = "app/pages/ports.lua", group = "@i18n(app.menu_section_board_radio)@"},
+      {title = "@i18n(app.modules.ports.name)@", icon = "app/gfx/ports.png", script = "app/pages/ports.lua", group = "@i18n(app.menu_section_board_radio)@", minLevel = 2},
 
       {title = "@i18n(app.modules.radio_config.name)@", icon = "app/gfx/radio_config.png", script = "app/pages/radio_config.lua", group = "@i18n(app.menu_section_board_radio)@"},
 
-      {title = "@i18n(app.modules.telemetry.name)@", icon = "app/gfx/telemetry.png", script = "app/pages/telemetry.lua", group = "@i18n(app.menu_section_board_radio)@"},
+      {title = "@i18n(app.modules.telemetry.name)@", icon = "app/gfx/telemetry.png", script = "app/pages/telemetry.lua", group = "@i18n(app.menu_section_board_radio)@", minLevel = 2},
 
       {title = "@i18n(app.menu_section_controls)@", icon = "app/gfx/controls.png", menuId = "controls_menu", group = "@i18n(app.menu_section_board_radio)@"},
 
-      {title = "@i18n(app.modules.accelerometer.name)@", icon = "app/gfx/accelerometer.png", script = "app/pages/accelerometer.lua", group = "@i18n(app.menu_section_sensors)@"},
+      {title = "@i18n(app.modules.accelerometer.name)@", icon = "app/gfx/accelerometer.png", script = "app/pages/accelerometer.lua", group = "@i18n(app.menu_section_sensors)@", minLevel = 2},
 
-      {title = "@i18n(app.modules.alignment.name)@", icon = "app/gfx/alignment.png", script = "app/pages/alignment.lua", group = "@i18n(app.menu_section_sensors)@"},
+      {title = "@i18n(app.modules.alignment.name)@", icon = "app/gfx/alignment.png", script = "app/pages/alignment.lua", group = "@i18n(app.menu_section_sensors)@", minLevel = 2},
 
       {title = "@i18n(app.modules.mixer.name)@", icon = "app/gfx/mixer_config.png", script = "app/pages/mixer_config.lua", group = "@i18n(app.menu_section_mixer_servos)@"},
 
@@ -94,7 +108,7 @@ local MENUS = {
 
       -- field references that page's Mixer-category pool.
 
-      {title = "@i18n(app.modules.mixer_rules.name)@", icon = "app/gfx/mixer_rules.png", script = "app/pages/mixer_rules.lua", group = "@i18n(app.menu_section_mixer_servos)@"},
+      {title = "@i18n(app.modules.mixer_rules.name)@", icon = "app/gfx/mixer_rules.png", script = "app/pages/mixer_rules.lua", group = "@i18n(app.menu_section_mixer_servos)@", minLevel = 3},
 
       -- Covers both the Mixer and Gain curve pools (MSP_MIXER_CURVES /
 
@@ -106,7 +120,7 @@ local MENUS = {
 
       -- assigned; this is where the slot's shape gets edited).
 
-      {title = "@i18n(app.modules.curves.name)@", icon = "app/gfx/curves.png", script = "app/pages/curves.lua", group = "@i18n(app.menu_section_mixer_servos)@"},
+      {title = "@i18n(app.modules.curves.name)@", icon = "app/gfx/curves.png", script = "app/pages/curves.lua", group = "@i18n(app.menu_section_mixer_servos)@", minLevel = 3},
 
       -- Every servo in use, on a PWM output, a bus channel or both, and the
 
@@ -130,15 +144,15 @@ local MENUS = {
 
       {title = "@i18n(app.modules.modes.name)@", icon = "app/gfx/modes.png", script = "app/pages/modes.lua"},
 
-      {title = "@i18n(app.modules.adjustments.name)@", icon = "app/gfx/adjustments.png", script = "app/pages/adjustments.lua"},
+      {title = "@i18n(app.modules.adjustments.name)@", icon = "app/gfx/adjustments.png", script = "app/pages/adjustments.lua", minLevel = 2},
 
       {title = "@i18n(app.modules.failsafe.name)@", icon = "app/gfx/failsafe.png", menuId = "failsafe_menu"},
 
-      {title = "@i18n(app.modules.beepers.name)@", icon = "app/gfx/beepers.png", menuId = "beepers_menu"},
+      {title = "@i18n(app.modules.beepers.name)@", icon = "app/gfx/beepers.png", menuId = "beepers_menu", minLevel = 3},
 
       {title = "@i18n(app.modules.blackbox.name)@", icon = "app/gfx/blackbox.png", menuId = "blackbox_menu"},
 
-      {title = "@i18n(app.modules.stats.name)@", icon = "app/gfx/stats.png", script = "app/pages/stats.lua"},
+      {title = "@i18n(app.modules.stats.name)@", icon = "app/gfx/stats.png", script = "app/pages/stats.lua", minLevel = 2},
 
     },
 
@@ -212,9 +226,9 @@ local MENUS = {
 
       {title = "@i18n(app.modules.power.source_name)@", icon = "app/gfx/power_source.png", script = "app/pages/power_source.lua"},
 
-      {title = "@i18n(app.modules.power.smartfuel_name)@", icon = "app/gfx/power_smartfuel.png", script = "app/pages/power_smartfuel.lua"},
+      {title = "@i18n(app.modules.power.smartfuel_name)@", icon = "app/gfx/power_smartfuel.png", script = "app/pages/power_smartfuel.lua", minLevel = 2},
 
-      {title = "@i18n(app.modules.power.preferences_name)@", icon = "app/gfx/power.png", script = "app/pages/power_preferences.lua"},
+      {title = "@i18n(app.modules.power.preferences_name)@", icon = "app/gfx/power.png", script = "app/pages/power_preferences.lua", minLevel = 2},
 
     },
 
@@ -226,7 +240,7 @@ local MENUS = {
 
     entries = {
 
-      {title = "@i18n(app.modules.esc_motors.motor_override)@", icon = "app/gfx/esc_motors_motor_override.png", script = "app/pages/motor_override.lua"},
+      {title = "@i18n(app.modules.esc_motors.motor_override)@", icon = "app/gfx/esc_motors_motor_override.png", script = "app/pages/motor_override.lua", minLevel = 3},
 
       {title = "@i18n(app.modules.esc_motors.throttle)@", icon = "app/gfx/esc_motors_throttle.png", script = "app/pages/esc_motors_throttle.lua"},
 
@@ -236,7 +250,7 @@ local MENUS = {
 
       {title = "@i18n(app.modules.drive.name)@", icon = "app/gfx/esc_motors.png", script = "app/pages/esc_motors_drive.lua"},
 
-      {title = "@i18n(app.modules.esc_motors.telemetry)@", icon = "app/gfx/esc_motors_telemetry.png", script = "app/pages/esc_motors_telemetry.lua"},
+      {title = "@i18n(app.modules.esc_motors.telemetry)@", icon = "app/gfx/esc_motors_telemetry.png", script = "app/pages/esc_motors_telemetry.lua", minLevel = 2},
 
       -- Lit only on SRXL2 ESC telemetry (14): the firmware forces that protocol
 
@@ -244,11 +258,11 @@ local MENUS = {
 
       -- these settings mean anything.
 
-      {title = "@i18n(app.modules.esc_motors.srxl2)@", icon = "app/gfx/esc_motors_telemetry.png", script = "app/pages/esc_motors_srxl2.lua", escProtocolId = 14},
+      {title = "@i18n(app.modules.esc_motors.srxl2)@", icon = "app/gfx/esc_motors_telemetry.png", script = "app/pages/esc_motors_srxl2.lua", escProtocolId = 14, minLevel = 3},
 
-      {title = "@i18n(app.modules.esc_motors.rpm)@", icon = "app/gfx/esc_motors_rpm.png", script = "app/pages/esc_motors_rpm.lua"},
+      {title = "@i18n(app.modules.esc_motors.rpm)@", icon = "app/gfx/esc_motors_rpm.png", script = "app/pages/esc_motors_rpm.lua", minLevel = 2},
 
-      {title = "@i18n(app.modules.esc_tools.name)@", icon = "app/gfx/esc_tools.png", menuId = "esc_forward_menu"},
+      {title = "@i18n(app.modules.esc_tools.name)@", icon = "app/gfx/esc_tools.png", menuId = "esc_forward_menu", minLevel = 3},
 
     },
 
@@ -294,11 +308,11 @@ local MENUS = {
 
       {title = "@i18n(app.modules.setup_wizard.name)@", icon = "app/gfx/setup_wizard.png", script = "app/pages/setup_wizard.lua"},
 
-      {title = "@i18n(app.modules.copyprofiles.name)@", icon = "app/gfx/copy_profiles.png", script = "app/pages/copy_profiles.lua"},
+      {title = "@i18n(app.modules.copyprofiles.name)@", icon = "app/gfx/copy_profiles.png", script = "app/pages/copy_profiles.lua", minLevel = 2},
 
       {title = "@i18n(app.modules.profile_select.name)@", icon = "app/gfx/profile_select.png", script = "app/pages/profile_select.lua"},
 
-      {title = "@i18n(app.modules.diagnostics.name)@", icon = "app/gfx/diagnostics.png", menuId = "diagnostics_menu", offline = true},
+      {title = "@i18n(app.modules.diagnostics.name)@", icon = "app/gfx/diagnostics.png", menuId = "diagnostics_menu", offline = true, minLevel = 2},
 
       {title = "@i18n(app.modules.settings.txt_developer)@", icon = "app/gfx/developer.png", menuId = "developer_menu", visibleWhen = function() return menu_data.developerModeEnabled == true end},
 
@@ -338,11 +352,11 @@ local MENUS = {
 
       {title = "@i18n(app.modules.settings.dashboard)@", icon = "app/gfx/settings_dashboard.png", menuId = "settings_dashboard_menu", offline = true},
 
-      {title = "ActiveLook", icon = "app/gfx/settings_activelook.png", menuId = "settings_activelook_menu", offline = true},
+      {title = "ActiveLook", icon = "app/gfx/settings_activelook.png", menuId = "settings_activelook_menu", offline = true, minLevel = 2},
 
-      {title = "@i18n(app.modules.settings.audio)@", icon = "app/gfx/settings_audio.png", menuId = "settings_audio_menu", offline = true},
+      {title = "@i18n(app.modules.settings.audio)@", icon = "app/gfx/settings_audio.png", menuId = "settings_audio_menu", offline = true, minLevel = 2},
 
-      {title = "@i18n(app.modules.settings.txt_developer)@", icon = "app/gfx/developer.png", script = "app/pages/developer_settings.lua", offline = true},
+      {title = "@i18n(app.modules.settings.txt_developer)@", icon = "app/gfx/developer.png", script = "app/pages/developer_settings.lua", offline = true, minLevel = 3},
 
     },
 
@@ -481,7 +495,7 @@ local MENUS = {
 
     entries = {
 
-      {title = "@i18n(app.modules.pids.name)@", icon = "app/gfx/pids.png", script = "app/pages/pids.lua", group = "@i18n(app.menu_section_steering)@"},
+      {title = "@i18n(app.modules.pids.name)@", icon = "app/gfx/pids.png", script = "app/pages/pids.lua", group = "@i18n(app.menu_section_steering)@", minLevel = 2},
 
       {title = "@i18n(app.modules.rates.name)@", icon = "app/gfx/rates.png", script = "app/pages/rates.lua", group = "@i18n(app.menu_section_steering)@"},
 
@@ -509,19 +523,19 @@ local MENUS = {
 
       {title = "@i18n(app.modules.drive_aids.lc_tile)@", icon = "app/gfx/esc_motors_rpm.png", script = "app/pages/drive_aids_lc.lua", group = "@i18n(app.menu_section_drive_aids)@"},
 
-      {title = "@i18n(app.modules.filters.name)@", icon = "app/gfx/filters.png", script = "app/pages/filters.lua", group = "@i18n(app.menu_section_advanced)@"},
+      {title = "@i18n(app.modules.filters.name)@", icon = "app/gfx/filters.png", script = "app/pages/filters.lua", group = "@i18n(app.menu_section_advanced)@", minLevel = 3},
 
-      {title = "@i18n(app.modules.pid_controller.name)@", icon = "app/gfx/pid_controller.png", script = "app/pages/pid_controller.lua", group = "@i18n(app.menu_section_advanced)@"},
+      {title = "@i18n(app.modules.pid_controller.name)@", icon = "app/gfx/pid_controller.png", script = "app/pages/pid_controller.lua", group = "@i18n(app.menu_section_advanced)@", minLevel = 3},
 
-      {title = "@i18n(app.modules.pid_bandwidth.name)@", icon = "app/gfx/pid_bandwidth.png", script = "app/pages/pid_bandwidth.lua", group = "@i18n(app.menu_section_advanced)@"},
+      {title = "@i18n(app.modules.pid_bandwidth.name)@", icon = "app/gfx/pid_bandwidth.png", script = "app/pages/pid_bandwidth.lua", group = "@i18n(app.menu_section_advanced)@", minLevel = 3},
 
       -- Gain curve assignment, split off Driving Feel as an advanced shaping
 
       -- tool (see app/pages/gain_curves.lua).
 
-      {title = "@i18n(app.modules.gain_curves.name)@", icon = "app/gfx/curves.png", script = "app/pages/gain_curves.lua", group = "@i18n(app.menu_section_advanced)@"},
+      {title = "@i18n(app.modules.gain_curves.name)@", icon = "app/gfx/curves.png", script = "app/pages/gain_curves.lua", group = "@i18n(app.menu_section_advanced)@", minLevel = 3},
 
-      {title = "@i18n(app.modules.rates_advanced.name)@", icon = "app/gfx/rates_advanced.png", script = "app/pages/rates_advanced.lua", group = "@i18n(app.menu_section_advanced)@"},
+      {title = "@i18n(app.modules.rates_advanced.name)@", icon = "app/gfx/rates_advanced.png", script = "app/pages/rates_advanced.lua", group = "@i18n(app.menu_section_advanced)@", minLevel = 3},
 
     },
 
