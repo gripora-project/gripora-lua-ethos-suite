@@ -1,6 +1,7 @@
 -- Gripora ActiveLook widget.
 
 local requireModule = package.loaded["grsuite.lib.require"] or assert(loadfile("lib/require.lua"))()
+local requireCapture = package.loaded["grsuite.lib.require_capture"]
 local bus = requireModule("lib/bus.lua")
 local settingsStore = requireModule("lib/settings_store.lua")
 local activeConfig = requireModule("lib/activelook_config.lua")
@@ -386,7 +387,7 @@ local function update(widget, snapshot)
   end
 end
 
-local function create()
+local function buildWidget()
   local settingsSnapshot = settingsStore.load()
   local widget = {
     settings = settingsStore.activelook(settingsSnapshot),
@@ -396,18 +397,27 @@ local function create()
     lastDraw = 0,
     lastValues = {},
   }
-  widget.sessionHandler = bus.subscribe("session.update", function(snapshot) update(widget, snapshot) end)
+  widget.sessionHandler = bus.subscribe("session.update", function(snapshot) update(widget, snapshot) end, true)
   widget.settingsHandler = bus.subscribe("settings.update", function(snapshot)
     widget.settings = settingsStore.activelook(snapshot)
     widget.temperatureUnit = temperatureUnit(snapshot)
     resetRuntime(widget)
-  end)
+  end, true)
   widget.controlHandler = bus.subscribe("activelook.control", function(action)
     if type(action) ~= "table" then return end
     widget.previewMode = action.previewMode
     if action.reset then resetRuntime(widget) end
-  end)
+  end, true)
   return widget
+end
+
+-- The widget exists independently of the tool: its codecs and subscriptions
+-- must never be attributed to an open tool session's capture.
+local function create()
+  if requireCapture and requireCapture.withoutCapture then
+    return requireCapture.withoutCapture(buildWidget)
+  end
+  return buildWidget()
 end
 
 local function wakeup(widget)

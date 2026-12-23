@@ -31,6 +31,10 @@ local settingsStore = requireModule("lib/settings_store.lua")
 
 local settings = nil
 
+local function setSettings(snapshot)
+  settings = snapshot or {}
+end
+
 local function currentSettings()
   if not settings then settings = settingsStore.load() end
   return settings
@@ -55,9 +59,7 @@ function memstats.print(tag)
   ))
 end
 
-bus.subscribe("settings.update", function(snapshot)
-  settings = snapshot or {}
-end)
+bus.subscribe("settings.update", setSettings)
 
 package.loaded["grsuite.lib.memstats"] = memstats
 return memstats
