@@ -1,0 +1,7 @@
+{
+  "id": "activelook-gate",
+  "name": "The ActiveLook widget is loaded only while it is switched on",
+  "step": "Check the ActiveLook gate",
+  "script": "bin/activelook_gate/verify_activelook_gate.lua",
+  "rationale": "The glasses widget costs about 50 kB of Lua heap (desktop Lua), so main.lua loads it only while the Gripora ActiveLook switch is on. The harness boots the real main.lua with the switch on, off, without a settings file and with one that cannot be read, and checks that the widget is loaded and registered only in the first and the last case."
+}
