@@ -20,6 +20,11 @@ Bottom, Two Top + Two Bottom, Single Centered, One Top + Two Bottom, and
 Stacked Large + Large + Small. Layouts that use fewer than four positions
 disable the unused slots.
 
+The suite loads its glasses widget at startup only while **Gripora ActiveLook**
+is on, so a pilot without glasses does not carry its code in memory. Switching
+it on takes effect after the transmitter restarts; a reminder says so. If the
+startup read of the setting fails, the widget loads anyway.
+
 Selectable values include the run phase (PRE, RUN, POST), timer, arm status,
 ESC and MCU temperature, link, fuel, current, voltage, cell voltage, motor
 RPM, consumed capacity, wheel speed (km/h, negative in reverse), and the drive
