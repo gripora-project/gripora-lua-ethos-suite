@@ -29,8 +29,19 @@ local function open(opts)
     form.addBooleanField(line, nil,
       function() return settings.activelook.enabled == true end,
       function(value)
+        local wasEnabled = settings.activelook.enabled == true
         settings.activelook.enabled = value == true
         updateSaveEnabled()
+        -- main.lua loads the widget at boot, and only while this is on.
+        if value == true and not wasEnabled then
+          form.openDialog({
+            title = "ActiveLook",
+            message = "@i18n(app.modules.settings.activelook_restart_radio)@",
+            buttons = {{label = "@i18n(app.btn_ok)@", action = function() return true end}},
+            wakeup = function() end,
+            paint = function() end,
+          })
+        end
       end)
 
     line = form.addLine("@i18n(app.modules.settings.activelook_hide_display)@")

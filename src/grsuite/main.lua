@@ -50,6 +50,9 @@ local version = {major = 2, minor = 3, revision = 1, suffix = ""}
 
 local t0 = os.clock()
 local requireModule = package.loaded["grsuite.lib.require"] or assert(loadfile("lib/require.lua"))()
+-- Bytecode from the background pass (rotorflight-lua-ethos-suite#2977) replaces the source only once
+-- the pass has finished for this suite version. Before that, nothing changes.
+requireModule("lib/luac_loader.lua").installFromCard(loadfile)
 local background_task = requireModule("tasks/background.lua")
 mark("tasks/background.lua load", t0)
 
@@ -62,6 +65,9 @@ local dashboard_widget = requireModule("widgets/dashboard.lua")
 mark("widgets/dashboard.lua load", t0)
 
 local activelook_widget = nil
+-- Whether the pilot has ActiveLook switched on, latched at the first init so repeated init calls
+-- keep it. nil until read; true for an unreadable preference. See the widget gate in init().
+local activelookWanted = nil
 
 -- The incremental collector's pause, as a percentage of the live heap. A
 -- collection cycle starts once the heap has reached live * pause / 100, so the
@@ -134,11 +140,23 @@ local function init()
   dashboard_widget.init({systemToolHandle = systemToolHandle})
   mark("dashboard_widget.init", t0)
 
+  -- The ActiveLook widget is loaded only while the Gripora ActiveLook switch is on
+  -- (rotorflight-lua-ethos-suite#2985). Read once at boot, so a change takes effect on restart. An
+  -- unreadable preference loads the widget.
   if system.registerGlassesWidget then
-    t0 = os.clock()
-    activelook_widget = requireModule("widgets/activelook.lua")
-    activelook_widget.init()
-    mark("activelook_widget load+init", t0)
+    if activelookWanted == nil then
+      local ok, enabled = pcall(requireModule("lib/settings_store.lua").startupActivelookEnabled)
+      activelookWanted = not ok or enabled == true
+      if not ok then print("[boot] activelook preference unreadable: " .. tostring(enabled)) end
+    end
+    if activelookWanted then
+      t0 = os.clock()
+      activelook_widget = requireModule("widgets/activelook.lua")
+      activelook_widget.init()
+      mark("activelook_widget load+init", t0)
+    else
+      print("[boot] activelook widget not loaded: ActiveLook is switched off")
+    end
   end
 
   for _, step in ipairs(bootSteps) do

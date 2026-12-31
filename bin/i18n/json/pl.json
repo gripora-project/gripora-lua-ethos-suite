@@ -1267,7 +1267,7 @@
           "english": "%s (not installed)",
           "translation": "%s (brak)",
           "needs_translation": false,
-          "max_length": 24,
+          "max_length": 18,
           "reverse_text": false
         },
         "dashboard_theme_use_same": {
@@ -2010,6 +2010,20 @@
           "translation": "Średni",
           "needs_translation": false,
           "max_length": 12,
+          "reverse_text": false
+        },
+        "txt_telemetry_logging": {
+          "english": "Telemetry logging",
+          "max_length": 17,
+          "needs_translation": true,
+          "translation": "Rejestrowanie telemetrii",
+          "reverse_text": false
+        },
+        "activelook_restart_radio": {
+          "english": "Save, then restart the radio.",
+          "translation": "Zapisz, a następnie uruchom radio ponownie.",
+          "needs_translation": false,
+          "max_length": 29,
           "reverse_text": false
         }
       },
@@ -4896,21 +4910,21 @@
           "translation": "%d Hz",
           "needs_translation": false,
           "reverse_text": false,
-          "max_length": 8
+          "max_length": 5
         },
         "ratio_effective": {
           "english": "(effective 1:%d)",
           "translation": "(efektywnie 1:%d)",
           "needs_translation": false,
           "reverse_text": false,
-          "max_length": 17
+          "max_length": 16
         },
         "ratio_n": {
           "english": "1:%d",
           "translation": "1:%d",
           "needs_translation": false,
           "reverse_text": false,
-          "max_length": 6
+          "max_length": 4
         },
         "name": {
           "english": "ELRS Telemetry",
@@ -10459,6 +10473,20 @@
       "needs_translation": true,
       "reverse_text": false,
       "max_length": 7
+    },
+    "msg_luac_progress": {
+      "english": "Preparing Lua files",
+      "translation": "Preparing Lua files",
+      "needs_translation": true,
+      "max_length": 19,
+      "reverse_text": false
+    },
+    "msg_luac_restart": {
+      "english": "Restart the radio to use the prepared Lua files",
+      "translation": "Restart the radio to use the prepared Lua files",
+      "needs_translation": true,
+      "max_length": 47,
+      "reverse_text": false
     }
   },
   "telemetry": {
