@@ -2638,6 +2638,8 @@ local function write(widget)
 end
 
 local function close(widget)
+  -- Ethos also calls destroy with no widget, while it reads a model at boot.
+  if widget == nil then return end
   if widget.handler then
     bus.unsubscribe("session.update", widget.handler)
     widget.handler = nil
