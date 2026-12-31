@@ -1584,6 +1584,7 @@ end
 -- hands back the same tables. Theme modules load under keys like
 -- "grsuite.SCRIPTS:.grsuite.widgets.dashboard.themes.<t>.common" (their paths start
 -- with SCRIPTS:/), so the key is searched, plain, not matched at its start.
+-- Every key of this suite starts with its name; another suite's modules stay loaded.
 local function releaseDashboardModules()
   clearThemeCache()
   dashboardContext = nil
@@ -1593,7 +1594,8 @@ local function releaseDashboardModules()
   local requireCapture = package.loaded["grsuite.lib.require_capture"]
   local forget = requireCapture and requireCapture.forget
   for key in pairs(package.loaded) do
-    if type(key) == "string" and (find(key, "widgets.dashboard.", 1, true) or find(key, "grsuite.dashboard.", 1, true) == 1) then
+    if type(key) == "string" and find(key, "grsuite.", 1, true) == 1
+      and (find(key, "widgets.dashboard.", 1, true) or find(key, "grsuite.dashboard.", 1, true) == 1) then
       package.loaded[key] = nil
       if forget then forget(key) end
     end
