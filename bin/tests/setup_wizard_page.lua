@@ -491,10 +491,13 @@ headers[#headers].opts.onBack()
 check("Back with nothing pending leaves the wizard", ctx.back == 1)
 local release = writesOf(0x5F1B, before + 1)
 check("leaving releases the setup state", #release == 1 and bytes(release[1].payload) == "0,0,0")
-check("leaving frees the wizard's own modules but keeps the override ones",
+check("leaving frees the wizard's own modules, the override ones included",
   package.loaded["grsuite.lib.msp_mixer_rules"] == nil and package.loaded["grsuite.app.setup_wizard_ui"] == nil
   and package.loaded["grsuite.app.car3d"] == nil
-  and package.loaded["grsuite.lib.msp_servo_config"] == nil and package.loaded["grsuite.lib.msp_mixer_override"] ~= nil)
+  and package.loaded["grsuite.lib.msp_servo_config"] == nil
+  and package.loaded["grsuite.lib.msp_servo_override"] == nil and package.loaded["grsuite.lib.msp_servo_probe"] == nil
+  and package.loaded["grsuite.lib.msp_mixer_override"] == nil and package.loaded["grsuite.lib.msp_mode_override"] == nil)
+check("the keepalive stays loaded", package.loaded["grsuite.lib.override_keepalive"] ~= nil)
 check("nothing is held after leaving", not requireModule("lib/override_keepalive.lua").isActive("mode_override"))
 
 -- Discard writes back what was loaded ----------------------------------------

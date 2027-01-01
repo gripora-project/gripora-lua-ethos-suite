@@ -42,16 +42,19 @@
 local requireModule = package.loaded["grsuite.lib.require"] or assert(loadfile("lib/require.lua"))()
 
 -- Modules only the wizard uses: dispose() frees the ones this visit loaded,
--- as app/page_runtime.lua's unloadPackageKeys does for other pages. Not the
--- override modules: they hold what is still being released when the page
--- closes. This file runs again on every visit (app/menu_container.lua's
--- loadPage()), so the check is per visit. Each step frees its own the same
--- way (app/setup_wizard_ui.lua's notLoaded()).
+-- as app/page_runtime.lua's unloadPackageKeys does for other pages. That
+-- includes the override modules: what is held lives in
+-- lib/override_keepalive.lua, which the background task owns and which stays,
+-- and dispose() queues every OFF before it frees them. This file runs
+-- again on every visit (app/menu_container.lua's loadPage()), so the check is
+-- per visit. Each step frees its own the same way (app/setup_wizard_ui.lua's notLoaded()).
 local SHELL_MODULES = {
   "grsuite.lib.msp_mixer_rules", "grsuite.lib.msp_mixer_input", "grsuite.lib.msp_mixer_config",
   "grsuite.lib.msp_servo_config", "grsuite.lib.msp_servo", "grsuite.lib.msp_servo_trim",
   "grsuite.lib.msp_servo_names", "grsuite.lib.servo_names",
   "grsuite.lib.msp_rc_channels",
+  "grsuite.lib.msp_servo_override", "grsuite.lib.msp_servo_probe",
+  "grsuite.lib.msp_mixer_override", "grsuite.lib.msp_mode_override",
   "grsuite.lib.setup_wizard_surfaces", "grsuite.app.setup_wizard_ui", "grsuite.app.setup_wizard_art",
   "grsuite.app.car3d",
 }
