@@ -79,7 +79,7 @@ local function open(opts)
     -- profile instead (tasks/session.lua's own rateProfile tracking,
     -- read from the "rate_profile" telemetry sensor).
     profileField = "rateProfile",
-    unloadPackageKeys = {"grsuite.lib.msp_rc_tuning"},
+    unloadPackageKeys = {"grsuite.lib.msp_rc_tuning", "grsuite.lib.rate_curve_scale"},
   })
 
   form.clear()
