@@ -79,6 +79,9 @@ local function open(opts)
     -- profile instead (tasks/session.lua's own rateProfile tracking,
     -- read from the "rate_profile" telemetry sensor).
     profileField = "rateProfile",
+    -- rate_curve_scale stays loaded: the field callbacks below hold it, and Ethos
+    -- before 26.2.2 can keep those after the page closes. Releasing it would leave
+    -- one more copy behind on every visit.
     unloadPackageKeys = {"grsuite.lib.msp_rc_tuning"},
   })
 
