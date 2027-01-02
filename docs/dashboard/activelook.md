@@ -25,6 +25,11 @@ is on, so a pilot without glasses does not carry its code in memory. Switching
 it on takes effect after the transmitter restarts; a reminder says so. If the
 startup read of the setting fails, the widget loads anyway.
 
+While the widget is not loaded, an empty placeholder with the same name is
+registered in its place. A model that still has Gripora ActiveLook on a glasses
+screen then shows nothing there, instead of ETHOS reporting the `gralk` widget
+as missing.
+
 Selectable values include the run phase (PRE, RUN, POST), timer, arm status,
 ESC and MCU temperature, link, fuel, current, voltage, cell voltage, motor
 RPM, consumed capacity, wheel speed (km/h, negative in reverse), and the drive

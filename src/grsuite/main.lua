@@ -143,6 +143,8 @@ local function init()
   -- The ActiveLook widget is loaded only while the Gripora ActiveLook switch is on
   -- (rotorflight-lua-ethos-suite#2985). Read once at boot, so a change takes effect on restart. An
   -- unreadable preference loads the widget.
+  -- When it is left out, a stub that draws nothing takes its key: a model keeps the widget on its
+  -- glasses screen after the switch goes off, and Ethos reports an unregistered key as missing.
   if system.registerGlassesWidget then
     if activelookWanted == nil then
       local ok, enabled = pcall(requireModule("lib/settings_store.lua").startupActivelookEnabled)
@@ -155,6 +157,16 @@ local function init()
       activelook_widget.init()
       mark("activelook_widget load+init", t0)
     else
+      -- Same key and name as widgetDef in widgets/activelook.lua.
+      local function noop() end
+      system.registerGlassesWidget({
+        key = "gralk",
+        name = "Gripora ActiveLook",
+        create = function() return {} end,
+        build = noop,
+        wakeup = noop,
+        close = noop,
+      })
       print("[boot] activelook widget not loaded: ActiveLook is switched off")
     end
   end
