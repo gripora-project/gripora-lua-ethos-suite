@@ -6,6 +6,8 @@
 -- Each case is a process of its own that boots the real main.lua with the glasses widget API
 -- present: switched on (loaded), switched off and without a settings file (not loaded), and with a
 -- settings file that cannot be read (loaded, because the pilot's choice is unknown).
+-- Not loaded, a stub with the real widget's key must be registered instead, or Ethos reports the
+-- widget missing on every model that has it on a glasses screen.
 
 local function scriptDir()
   local src = debug.getinfo(1, "S").source
@@ -30,8 +32,8 @@ if not CASE then
 end
 
 local H = dofile(scriptDir() .. "/../perf/instruction_harness.lua")
-local registered = 0
-system.registerGlassesWidget = function() registered = registered + 1 end
+local defs = {}
+system.registerGlassesWidget = function(def) defs[#defs + 1] = def end
 
 -- Only the settings file is replaced; every other open goes where the harness sends it.
 local realOpen = io.open
@@ -50,6 +52,22 @@ local main = assert(loadfile("main.lua"))()
 main.init()
 main.init() -- Ethos may call it again: the decision is kept
 local loaded = package.loaded["grsuite.widgets.activelook"] ~= nil
-local ok = loaded == CASES[CASE] and (registered > 0) == CASES[CASE]
+local registered = #defs
+local ok = loaded == CASES[CASE] and registered == 2
+if ok and not loaded then
+  -- The stub stands in for the real widget: same key and name, and every callback is callable.
+  local stub = defs[1]
+  assert(loadfile("widgets/activelook.lua"))().init()
+  local real = defs[#defs]
+  ok = real ~= stub and stub.key == real.key and stub.name == real.name
+  for name, value in pairs(real) do ok = ok and type(stub[name]) == type(value) end
+  local widget = ok and stub.create()
+  ok = type(widget) == "table"
+  if ok then
+    stub.build(widget)
+    stub.wakeup(widget)
+    stub.close(widget)
+  end
+end
 H.print(string.format("%s  %s: loaded=%s registered=%d", ok and "ok  " or "FAIL", CASE, tostring(loaded), registered))
 os.exit(ok and 0 or 1)
