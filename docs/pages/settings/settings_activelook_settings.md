@@ -23,7 +23,7 @@ Available without a flight controller connection; the background task must be ru
 
 | Setting | What it does |
 | --- | --- |
-| Gripora ActiveLook | Enables the Gripora glasses display. Off by default. The suite loads its glasses widget at startup only while this is on; switching it on shows a reminder to restart the transmitter. |
+| Gripora ActiveLook | Enables the Gripora glasses display. Off by default. The suite loads its glasses widget at startup only while this is on; switching it on shows a reminder to restart the transmitter. While it is not loaded, an empty placeholder is registered in its place, so a model that still has the widget on a glasses screen shows nothing there instead of a missing-widget warning. |
 | Hide Display | TODO: explain behaviour, displayed units, range and conditions. |
 | Offset X | TODO: explain behaviour, displayed units, range and conditions. |
 | Offset Y | TODO: explain behaviour, displayed units, range and conditions. |

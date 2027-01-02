@@ -61,6 +61,9 @@ if ok and not loaded then
   local real = defs[#defs]
   ok = real ~= stub and stub.key == real.key and stub.name == real.name
   for name, value in pairs(real) do ok = ok and type(stub[name]) == type(value) end
+  -- It draws nothing: any use of the drawing APIs is an error.
+  local noDrawing = setmetatable({}, {__index = function(_, name) error("the stub used the drawing function " .. name) end})
+  glasses, lcd = noDrawing, noDrawing
   local widget = ok and stub.create()
   ok = type(widget) == "table"
   if ok then
